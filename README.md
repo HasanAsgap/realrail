@@ -48,7 +48,7 @@ forge script script/Deploy.s.sol --rpc-url $RPC_URL --broadcast --verify
 - [x] Concept + rival dissection (see `../hidden_files/` in the goal workspace)
 - [x] Contract + 22/22 tests
 - [ ] Testnet deploy (needs faucet ETH + test USDG — pending)
-- [ ] Front-end (Next.js, `web/`)
+- [x] Front-end (Next.js, `web/`) — production build VERIFIED 7 Des 2026 (exit 0, BUILD_ID kp4EwBk69w1GrT_zE-tC8, static export 2 pages)
 - [ ] Demo video + HackQuest submission (window opens Feb 8, 2027)
 
 ## License
