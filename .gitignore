@@ -1,0 +1,7 @@
+out/
+cache/
+broadcast/
+web/node_modules/
+web/.next/
+web/out/
+.env
