@@ -9,6 +9,7 @@ import {
   http,
   parseUnits,
 } from "viem";
+import type { Chain, EIP1193Provider } from "viem";
 import { arbitrumSepolia } from "viem/chains";
 import {
   HERMES_URL,
@@ -22,7 +23,7 @@ import {
 
 /** Robinhood Chain Testnet (Orbit chain). RPC URL is the public one listed in
  *  HackQuest resources; re-verify before relying on it in production. */
-const robinhoodTestnet = {
+const robinhoodTestnet: Chain = {
   id: 46630,
   name: "Robinhood Chain Testnet",
   nativeCurrency: { name: "ETH", symbol: "ETH", decimals: 18 },
@@ -30,10 +31,10 @@ const robinhoodTestnet = {
   blockExplorers: {
     default: { name: "Explorer", url: "https://explorer.testnet.chain.robinhood.com" },
   },
-} as const;
+};
 
 type ChainKey = "arbitrumSepolia" | "robinhoodTestnet";
-const CHAINS = { arbitrumSepolia, robinhoodTestnet } as const;
+const CHAINS: Record<ChainKey, Chain> = { arbitrumSepolia, robinhoodTestnet };
 
 const PYTH_MIN_ABI = [
   {
@@ -99,16 +100,16 @@ export default function Home() {
   const publicClient = useMemo(
     () =>
       createPublicClient({
-        chain: chain as never,
+        chain,
         transport: http(),
       }),
     [chain],
   );
 
   const walletClient = useCallback(() => {
-    const eth = (window as unknown as { ethereum?: unknown }).ethereum;
+    const eth = (window as unknown as { ethereum?: EIP1193Provider }).ethereum;
     if (!eth) throw new Error("No injected wallet found. Install MetaMask.");
-    return createWalletClient({ chain: chain as never, transport: custom(eth as never) });
+    return createWalletClient({ chain, transport: custom(eth) });
   }, [chain]);
 
   const refreshInvoices = useCallback(async () => {

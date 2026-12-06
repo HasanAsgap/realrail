@@ -1,4 +1,5 @@
-import abi from "./abi.json";
+import type { Abi } from "viem";
+import abiJson from "./abi.json";
 
 /** Pyth FX.Index.USD/BRL (24/7 index, BRL per USD). */
 export const USDBRL_FEED_ID =
@@ -22,7 +23,7 @@ export const REALRAIL_ADDRESS = {
   robinhoodTestnet: "0x0000000000000000000000000000000000000000", // TODO: deploy
 } as const;
 
-export const REALRAIL_ABI = abi as const;
+export const REALRAIL_ABI = abiJson as unknown as Abi;
 
 /** Hermes price service (public). Note: from some networks the price endpoints
  *  return 401; the pay flow then falls back to the stored on-chain price. */
