@@ -19,8 +19,8 @@ export const USDG_ADDRESS = {
 
 /** RealRail deployment address per chain — set after deploy. */
 export const REALRAIL_ADDRESS = {
-  arbitrumSepolia: "0x0000000000000000000000000000000000000000", // TODO: deploy
-  robinhoodTestnet: "0x0000000000000000000000000000000000000000", // TODO: deploy
+  arbitrumSepolia: "0x10F56A2556a5663070AC752Fae28B1BDB97fc074", // deployed 7 Des 2026, tx 0x8dd013da6c32fb3d564ef743b6a8694b9f51a511fbeb8b725b62bea64df1a4d0
+  robinhoodTestnet: "0x0000000000000000000000000000000000000000", // TODO: deploy (chain not funded yet)
 } as const;
 
 export const REALRAIL_ABI = abiJson as unknown as Abi;
